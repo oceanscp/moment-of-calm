@@ -34,7 +34,7 @@ body{background:var(--mist);overflow:hidden;-webkit-text-size-adjust:100%}
 /* ───────── the calm part ───────── */
 .calm{
   display:grid;place-items:center;text-align:center;color:var(--ink);font-family:var(--soft);
-  background:linear-gradient(160deg,#E2EADB,#ECE7F1);overflow:hidden;
+  background:linear-gradient(160deg,#E2EADB,#ECE7F1);overflow:hidden;overflow:clip;
 }
 .calm::before,.calm::after{
   content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;
@@ -89,7 +89,7 @@ body[data-phase="breathing"] .session{opacity:1}
 
 /* ───────── the other part ───────── */
 .slam{display:grid;padding:6vmin;background:var(--yellow);color:#000}
-.slam svg,.art svg{width:100%;height:100%;display:block;overflow:visible}
+.slam svg,.art svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
 .w{font-family:var(--loud);fill:currentColor}
 .slam svg.hit{animation:hit .12s cubic-bezier(.2,.9,.3,1)}
 @keyframes hit{from{transform:scale(1.4)}}
@@ -114,7 +114,7 @@ body[data-phase="breathing"] .session{opacity:1}
 @keyframes stamp{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(2.2);opacity:0}}
 
 .bar{
-  display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:#000;color:var(--yellow);
+  position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:#000;color:var(--yellow);
   padding:12px clamp(12px,3vw,28px) calc(12px + env(safe-area-inset-bottom));
   font:400 18px/1.1 var(--loud);letter-spacing:.035em;
 }
