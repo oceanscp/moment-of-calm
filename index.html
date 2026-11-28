@@ -28,7 +28,7 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{background:var(--mist);overflow:hidden;-webkit-text-size-adjust:100%}
-.layer{position:fixed;inset:0;height:100dvh}
+.layer{position:fixed;inset:0}
 [hidden]{display:none !important}
 
 /* ───────── the calm part ───────── */
@@ -45,7 +45,7 @@ body{background:var(--mist);overflow:hidden;-webkit-text-size-adjust:100%}
 @keyframes drift{to{transform:translate(9vmax,7vmax)}}
 
 .sit{position:relative;z-index:1;display:grid;justify-items:center;gap:clamp(28px,6vh,56px);padding:24px;width:100%}
-.orb{--s:.86;--d:1.2s;--size:clamp(150px,32vmin,270px);position:relative;width:var(--size);aspect-ratio:1;margin:calc(var(--size)*.3) 0 calc(var(--size)*.22)}
+.orb{--s:.86;--d:1.2s;--size:clamp(96px,min(32vw,22vh),270px);position:relative;width:var(--size);aspect-ratio:1;margin:calc(var(--size)*.3) 0 calc(var(--size)*.22)}
 .orb i{position:absolute;inset:0;border-radius:50%;transform:scale(var(--s));transition:transform var(--d) cubic-bezier(.45,0,.55,1)}
 .orb i:nth-child(1){background:radial-gradient(circle at 42% 38%,#fff 0%,#F1F4EC 34%,var(--sage) 78%,#A9BBA1 100%);box-shadow:0 30px 80px -20px rgba(70,87,74,.45)}
 .orb i:nth-child(2){inset:-16%;border:1px solid rgba(70,87,74,.28);transition-duration:calc(var(--d)*1.12)}
