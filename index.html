@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>For Ted, Reth &amp; Riley</title>
-<meta name="description" content="I made this just for the three of you.">
+<meta name="description" content="A moment of calm, made just for the three of you.">
 <meta name="theme-color" content="#E6EBDF" id="chrome">
 <meta property="og:type" content="website">
 <meta property="og:title" content="For Ted, Reth &amp; Riley">
-<meta property="og:description" content="I made this just for the three of you.">
-<meta property="og:image" content="https://oceanscp.github.io/moment-of-calm/og.png?2">
+<meta property="og:description" content="A moment of calm, made just for the three of you.">
+<meta property="og:image" content="https://oceanscp.github.io/moment-of-calm/og.png?3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --moss:#46574A; --ink:#2F3A33; --lilac:#D9CFE8;
+  --sage:#B9C8B0; --moss:#46574A; --ink:#2F3A33; --lilac:#D9CFE8;
   --yellow:#FFE600; --red:#FF2A1F;
   --loud:Anton, Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
   --soft:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
@@ -31,10 +31,10 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
 .layer{position:fixed;inset:0}
 [hidden]{display:none !important}
 
-/* ───────── the dedication ───────── */
+/* ───────── the calm part ───────── */
 .note{
-  display:flex;align-items:center;color:var(--ink);font-family:var(--soft);
-  padding:calc(var(--top) + 24px) max(8vw,26px) calc(var(--bottom) + 96px);
+  display:grid;place-items:center;text-align:center;color:var(--ink);font-family:var(--soft);
+  padding:calc(var(--top) + 20px) 24px calc(var(--bottom) + 92px);
   background:linear-gradient(160deg,#E2EADB,#ECE7F1);overflow:hidden;overflow:clip;
 }
 .note::before,.note::after{
@@ -45,16 +45,32 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
 .note::after{width:66vmax;height:66vmax;right:-28vmax;bottom:-30vmax;background:var(--lilac);animation-duration:46s;animation-direction:alternate-reverse}
 @keyframes drift{to{transform:translate(9vmax,7vmax)}}
 
-.dedication{position:relative;z-index:1;width:min(100%,620px);margin:0 auto}
-.dedication > *, .names span, .open span{animation:rise 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*150ms + 120ms)}
+.sit{position:relative;z-index:1;display:grid;justify-items:center;width:100%}
+.orb{
+  --s:.88;--d:1.2s;--size:clamp(84px,min(30vw,15vh),170px);
+  position:relative;width:var(--size);aspect-ratio:1;margin:calc(var(--size)*.34) 0 calc(var(--size)*.44);
+  animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both;
+}
+.orb i{position:absolute;inset:0;border-radius:50%;transform:scale(var(--s));transition:transform var(--d) cubic-bezier(.45,0,.55,1)}
+.orb i:nth-child(1){background:radial-gradient(circle at 42% 38%,#fff 0%,#F1F4EC 34%,var(--sage) 78%,#A9BBA1 100%);box-shadow:0 26px 70px -18px rgba(70,87,74,.45)}
+.orb i:nth-child(2){inset:-16%;border:1px solid rgba(70,87,74,.28);transition-duration:calc(var(--d)*1.12)}
+.orb i:nth-child(3){inset:-34%;border:1px solid rgba(70,87,74,.13);transition-duration:calc(var(--d)*1.25)}
+
+.below{display:grid;justify-items:center;width:100%}
+.below > *{grid-area:1/1;transition:opacity .6s ease}
+.dedication > *, .names span, .open span{animation:rise 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*140ms + 200ms)}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
-.for{font-style:italic;font-weight:300;font-size:clamp(1.5rem,6.4vw,2.3rem);line-height:1;margin:0 0 .35em .08em;color:#6b7a70}
-.names{font-style:italic;font-weight:300;font-size:clamp(4.1rem,21vw,9.2rem);line-height:.96;letter-spacing:-.02em;margin:0;animation:none}
+.for{font-style:italic;font-weight:300;font-size:clamp(1.45rem,6vw,2.1rem);line-height:1;margin:0 0 .3em;color:#6b7a70}
+.names{font-style:italic;font-weight:300;font-size:clamp(3.5rem,17.5vw,7.4rem);line-height:.98;letter-spacing:-.02em;margin:0;animation:none}
 .names span{display:block}
-.line{font-size:clamp(1.3rem,5.4vw,1.75rem);line-height:1.35;margin:1.5em 0 0 .08em;max-width:19ch;color:#4c5a51}
+.line{font-size:clamp(1.25rem,5.2vw,1.6rem);line-height:1.35;margin:1.25em auto 0;max-width:19ch;color:#4c5a51}
+.prompt{font-style:italic;font-weight:300;font-size:clamp(2.1rem,9vw,3.3rem);line-height:1.15;margin:0;max-width:11ch;opacity:0;align-self:start;padding-top:.35em}
+.prompt.on{opacity:1}
+body[data-phase="breathing"] .dedication{opacity:0}
+body[data-phase="breathing"] .open{display:none}
 .open{
   position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;
-  padding:0 0 calc(var(--bottom) + 38px);background:none;border:0;cursor:pointer;color:var(--moss);
+  padding:0 0 calc(var(--bottom) + 36px);background:none;border:0;cursor:pointer;color:var(--moss);
   font:italic 400 1.3rem/1 var(--soft);
 }
 .open span{padding:.5em .2em .3em;border-bottom:1px solid currentColor}
@@ -62,17 +78,22 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
 .open .click{display:none}
 @media (hover:hover) and (pointer:fine){ .open .tap{display:none} .open .click{display:inline} }
 @media (max-height:520px){
-  .note{padding-bottom:calc(var(--bottom) + 70px)}
-  .names{font-size:clamp(2.6rem,9vw,4rem)}
+  .note{padding-bottom:calc(var(--bottom) + 62px)}
+  .orb{--size:54px}
+  .for{font-size:1.2rem}
+  .names{font-size:clamp(2.2rem,7.5vw,3.4rem)}
   .names span{display:inline}
-  .line{margin-top:.8em;max-width:none}
-  .open{padding-bottom:calc(var(--bottom) + 18px)}
+  .line{margin-top:.6em;max-width:none;font-size:1.15rem}
+  .prompt{font-size:2rem;max-width:none}
+  .open{padding-bottom:calc(var(--bottom) + 14px)}
 }
 
 /* ───────── the message ───────── */
 .slam{display:grid;padding:calc(var(--top) + 6vmin) 6vmin calc(var(--bottom) + 6vmin);background:#000;color:#fff}
-.slam svg,.art svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.slam svg,.poster svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
 .w{font-family:var(--loud);fill:currentColor}
+.band{fill:#000}
+.w.on-band{fill:var(--yellow)}
 .slam svg.hit{animation:hit .12s cubic-bezier(.2,.9,.3,1)}
 @keyframes hit{from{transform:scale(1.4)}}
 .shake{animation:shake .3s linear}
@@ -83,13 +104,12 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
   60%{transform:translate(6px,6px) rotate(-.3deg)}
   80%{transform:translate(-3px,2px)}
 }
-
-.poster{display:flex;flex-direction:column;background:var(--yellow);color:#000}
-.art{
-  position:relative;flex:1;min-height:0;padding:calc(var(--top) + clamp(14px,3.6vmin,44px)) clamp(14px,3.6vmin,44px) clamp(14px,3.6vmin,44px);
+.poster{
+  background:var(--yellow);color:#000;
+  padding:calc(var(--top) + clamp(16px,4.2vmin,48px)) clamp(16px,4.2vmin,48px) calc(var(--bottom) + clamp(16px,4.2vmin,48px));
   cursor:crosshair;touch-action:manipulation;user-select:none;-webkit-user-select:none;
 }
-.art svg.land{animation:land .16s cubic-bezier(.2,.9,.3,1)}
+.poster svg.land{animation:land .16s cubic-bezier(.2,.9,.3,1)}
 @keyframes land{from{transform:scale(1.5);opacity:.4}}
 .stamp{
   position:absolute;pointer-events:none;font:400 clamp(24px,6.4vmin,46px)/1 var(--loud);letter-spacing:.03em;
@@ -99,69 +119,38 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
 }
 @keyframes stamp{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(2.2);opacity:0}}
 
-.bar{
-  position:relative;z-index:2;background:#000;color:var(--yellow);
-  padding:12px max(14px,3vw) calc(var(--bottom) + 4px);
-  font:400 18px/1.1 var(--loud);letter-spacing:.035em;
-}
-.reply{display:flex;min-width:0}
-.reply input{
-  flex:1;min-width:0;height:48px;background:#000;color:var(--yellow);border:2px solid var(--yellow);border-right:0;border-radius:0;
-  padding:0 14px;font:inherit;letter-spacing:inherit;-webkit-appearance:none;appearance:none;
-}
-.reply input::placeholder{color:rgba(255,230,0,.5)}
-.send{height:48px;background:var(--yellow);color:#000;border:2px solid var(--yellow);border-radius:0;padding:0 20px;font:inherit;letter-spacing:inherit;cursor:pointer}
-.send:active{transform:translateY(2px)}
-.row{display:flex;align-items:center;gap:22px}
-.txt{background:none;border:0;color:var(--yellow);font:inherit;letter-spacing:inherit;min-height:46px;padding:0 2px;cursor:pointer}
-.txt:hover{color:#fff}
-.bar :focus-visible{outline:3px solid #fff;outline-offset:2px}
-.count{margin-left:auto;white-space:nowrap;opacity:.75}
-@media (min-width:700px){
-  .bar{display:flex;align-items:center;gap:26px;padding-top:10px;padding-bottom:calc(var(--bottom) + 10px)}
-  .reply{flex:1}
-  .count{margin-left:8px}
-}
-
 @media (prefers-reduced-motion:reduce){
-  .note::before,.note::after,.dedication > *,.names span,.open span,.shake,.slam svg.hit,.art svg.land,.stamp{animation:none !important}
+  .note::before,.note::after,.orb,.dedication > *,.names span,.open span,.shake,.slam svg.hit,.poster svg.land,.stamp{animation:none !important}
 }
 </style>
 </head>
 <body data-phase="intro">
 
 <main class="layer note" id="note">
-  <div class="dedication">
-    <p class="for" style="--i:0">for</p>
-    <h1 class="names">
-      <span style="--i:1">Ted,</span>
-      <span style="--i:2">Reth</span>
-      <span style="--i:3">&amp; Riley</span>
-    </h1>
-    <p class="line" style="--i:5">I made this just for the three of you.</p>
+  <div class="sit">
+    <div class="orb" id="orb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="below">
+      <div class="dedication">
+        <p class="for" style="--i:0">for</p>
+        <h1 class="names">
+          <span style="--i:1">Ted,</span>
+          <span style="--i:2">Reth</span>
+          <span style="--i:3">&amp; Riley</span>
+        </h1>
+        <p class="line" style="--i:5">A moment of calm, made just for the three of you.</p>
+      </div>
+      <p class="prompt" id="prompt" aria-live="polite"></p>
+    </div>
   </div>
   <button class="open" id="open" type="button">
-    <span style="--i:8"><span class="tap">Tap to open</span><span class="click">Click to open</span></span>
+    <span style="--i:8"><span class="tap">Tap to begin</span><span class="click">Click to begin</span></span>
   </button>
 </main>
 
 <div class="layer slam" id="slam" hidden aria-hidden="true"><svg id="slamWord" preserveAspectRatio="xMidYMid meet"></svg></div>
 
 <section class="layer poster" id="poster" hidden>
-  <div class="art" id="art">
-    <svg id="posterWords" role="img" aria-label="Ted, Reth and Riley, y’all shut the fuck up" preserveAspectRatio="xMidYMid meet"></svg>
-  </div>
-  <div class="bar">
-    <form class="reply" id="reply" autocomplete="off">
-      <input id="replyText" type="text" placeholder="Say something back" aria-label="Say something back" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
-      <button class="send" type="submit">Send</button>
-    </form>
-    <div class="row">
-      <button class="txt" id="again" type="button">Again</button>
-      <button class="txt" id="mute" type="button" aria-pressed="false">Mute</button>
-      <span class="count" id="count" aria-live="polite"></span>
-    </div>
-  </div>
+  <svg id="posterWords" role="img" aria-label="Ted, Reth and Riley, y’all shut the fuck up" preserveAspectRatio="xMidYMid meet"></svg>
 </section>
 
 <noscript><p style="position:fixed;inset:0;z-index:9;display:grid;place-items:center;margin:0;padding:6vw;background:#FFE600;font:900 11vw Impact,sans-serif;text-align:center">TED, RETH &amp; RILEY: Y’ALL SHUT THE FUCK UP</p></noscript>
@@ -186,7 +175,6 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
 
   let timers = [];
   const later = (ms, fn) => timers.push(setTimeout(fn, ms));
-  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
 
   function paint(bg) {
     body.style.background = bg;
@@ -194,7 +182,7 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
   }
   function setPhase(p) {
     body.dataset.phase = p;
-    $('note').hidden = p !== 'intro';
+    $('note').hidden = !(p === 'intro' || p === 'breathing');
     $('slam').hidden = p !== 'slam';
     $('poster').hidden = p !== 'poster';
     if (p === 'cut') paint('#000000');
@@ -207,28 +195,38 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
   const buzz = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
   const esc = s => s.replace(/&/g, '&amp;');
 
-  /* ── type that fills the screen: measure the ink, set each line to full width ── */
+  /* ── type that fills the screen: measure the ink, set each line to full width.
+        With `band`, the first line sits reversed in a black strip. ── */
   const pen = document.createElement('canvas').getContext('2d');
-  function setWords(svg, lines) {
-    const set = layout(lines);
-    svg.setAttribute('viewBox', `0 0 1000 ${set.h.toFixed(1)}`);
-    svg.innerHTML = set.out;
-  }
-  function layout(lines) {
+  function layout(lines, band) {
     pen.font = '200px ' + LOUD;
     const cap = (pen.measureText('H').actualBoundingBoxAscent || 146) / 200;
-    const gap = 34;
+    const gap = 34, padX = 40, padY = 34;
     let y = 0, out = '';
-    for (const t of lines) {
+    lines.forEach((t, i) => {
       const m = pen.measureText(t);
       const left = m.actualBoundingBoxLeft || 0;
       const ink = left + (m.actualBoundingBoxRight || m.width);
-      const fs = 200 * 1000 / ink;
-      y += fs * cap;
-      out += `<text class="w" x="${(left * fs / 200).toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(t)}</text>`;
-      y += gap;
-    }
+      const banded = band && i === 0;
+      const fs = 200 * (banded ? 1000 - padX * 2 : 1000) / ink;
+      const x = (banded ? padX : 0) + left * fs / 200;
+      if (banded) {
+        const h = fs * cap + padY * 2;
+        out += `<rect class="band" x="0" y="${y.toFixed(1)}" width="1000" height="${h.toFixed(1)}"/>`;
+        out += `<text class="w on-band" x="${x.toFixed(1)}" y="${(y + padY + fs * cap).toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(t)}</text>`;
+        y += h + gap + 6;
+      } else {
+        y += fs * cap;
+        out += `<text class="w" x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs.toFixed(1)}">${esc(t)}</text>`;
+        y += gap;
+      }
+    });
     return { out, h: y - gap };
+  }
+  function setWords(svg, lines) {
+    const set = layout(lines, false);
+    svg.setAttribute('viewBox', `0 0 1000 ${set.h.toFixed(1)}`);
+    svg.innerHTML = set.out;
   }
   /* try every sensible line break and keep the one that covers most of the screen */
   const BREAKS = [
@@ -245,7 +243,7 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
     const W = box.width || innerWidth, H = box.height || innerHeight;
     let best = null, bestArea = 0;
     for (const b of BREAKS) {
-      const set = layout([NAMES, ...b]);
+      const set = layout([NAMES, ...b], true);
       const scale = Math.min(W / 1000, H / set.h);
       const area = scale * scale * set.h;
       if (area > bestArea) { bestArea = area; best = set; }
@@ -261,7 +259,7 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
   addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (body.dataset.phase === 'poster') drawPoster(); }, 80); });
 
   /* ── sound, all synthesised ── */
-  let ac = null, master = null, noise = null, curve = null, muted = false;
+  let ac = null, master = null, pad = null, noise = null, curve = null;
   function audioInit() {
     if (ac) return;
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -277,6 +275,44 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     curve = new Float32Array(1024);
     for (let i = 0; i < 1024; i++) { const x = i / 512 - 1; curve[i] = Math.tanh(x * 5); }
+  }
+  function bell() {
+    if (!ac) return;
+    const t = ac.currentTime;
+    [[880, .16], [1318.5, .07], [1760, .04]].forEach(([f, v]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = f;
+      g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + 3.2);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 3.3);
+    });
+  }
+  function startPad(inMs, outMs, holdMs) {
+    if (!ac) return;
+    const t = ac.currentTime, out = ac.createGain(), lp = ac.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 1100;
+    out.gain.setValueAtTime(0, t);
+    out.gain.linearRampToValueAtTime(.18, t + inMs / 1000);
+    out.gain.linearRampToValueAtTime(.1, t + (inMs + outMs) / 1000);
+    out.gain.linearRampToValueAtTime(.22, t + (inMs + outMs + holdMs) / 1000);
+    lp.connect(out); out.connect(master);
+    const oscs = [];
+    [146.83, 220, 277.18, 329.63, 440].forEach((f, i) => [-4, 5].forEach(det => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = i < 2 ? 'triangle' : 'sine';
+      o.frequency.value = f; o.detune.value = det;
+      g.gain.value = i < 2 ? .5 : .3;
+      o.connect(g); g.connect(lp); o.start(t); oscs.push(o);
+    }));
+    pad = { out, oscs };
+  }
+  function tapeStop() {
+    if (!ac || !pad) return;
+    const t = ac.currentTime;
+    pad.oscs.forEach(o => { o.detune.setValueAtTime(o.detune.value, t); o.detune.linearRampToValueAtTime(-2600, t + .28); o.stop(t + .32); });
+    const g = pad.out.gain;
+    if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else { g.cancelScheduledValues(t); g.setValueAtTime(.2, t); }
+    g.linearRampToValueAtTime(0, t + .3);
+    pad = null;
   }
   const NOTES = [73.42, 87.31, 110, 73.42, 73.42, 87.31, 98, 110];
   function hit(i, big) {
@@ -312,23 +348,43 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
     g.gain.setValueAtTime(.7, t); g.gain.exponentialRampToValueAtTime(.001, t + .2);
     o.connect(g); g.connect(master); o.start(t); o.stop(t + .22);
   }
-  function say(text) {
+  function say(text, silent) {
     try {
       const s = window.speechSynthesis;
-      if (!s || muted) return;
+      if (!s) return;
       s.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-US'; u.rate = 1; u.pitch = .5; u.volume = 1;
+      u.lang = 'en-US'; u.rate = 1; u.pitch = .5; u.volume = silent ? 0 : 1;
       s.speak(u);
     } catch (e) {}
   }
 
-  /* ── the message ── */
-  let told = 0;
-  function countUp() {
-    told++;
-    $('count').textContent = `Told ${told} ${told === 1 ? 'time' : 'times'}`;
+  /* ── one slow breath ── */
+  const IN = 2800, OUT = 2800, HOLD = 2300;
+  function breathe(text, scale, ms) {
+    const p = $('prompt'), orb = $('orb');
+    orb.style.setProperty('--d', ms + 'ms');
+    orb.style.setProperty('--s', scale);
+    p.classList.remove('on');
+    later(p.textContent ? 380 : 250, () => { p.textContent = text; p.classList.add('on'); });
   }
+  function begin() {
+    if (body.dataset.phase !== 'intro') return;
+    audioInit();
+    if (ac && ac.state === 'suspended') ac.resume();
+    say(' ', true);
+    if (reduced) { slam(); return; }
+    setPhase('breathing');
+    bell(); startPad(IN, OUT, HOLD);
+    breathe('Breathe in', 1.2, IN);
+    later(IN, () => breathe('And slowly out', .74, OUT));
+    later(IN + OUT, () => breathe('Now, with all the peace in your heart', 1.08, HOLD));
+    later(IN + OUT + HOLD, tapeStop);
+    later(IN + OUT + HOLD + 280, () => setPhase('cut'));
+    later(IN + OUT + HOLD + 640, slam);
+  }
+
+  /* ── the message ── */
   function showBeat(i) {
     const b = BEATS[i], layer = $('slam'), svg = $('slamWord');
     layer.style.background = b.bg;
@@ -354,70 +410,31 @@ body{background:#E6EBDF;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-ta
     document.title = 'Y’all shut the fuck up';
     drawPoster();
     retrigger($('posterWords'), 'land');
-    retrigger($('art'), 'shake');
+    retrigger($('poster'), 'shake');
     hit(0, true);
     buzz([60, 30, 140]);
-    countUp();
-  }
-  function open() {
-    if (body.dataset.phase !== 'intro') return;
-    audioInit();
-    if (ac && ac.state === 'suspended') ac.resume();
-    slam();
   }
 
   const STAMPS = ['shut up', 'stfu', 'shhh', 'zip it', 'quiet', 'hush', 'enough', 'silence'];
-  $('art').addEventListener('pointerdown', e => {
-    const art = $('art'), r = art.getBoundingClientRect();
+  $('poster').addEventListener('pointerdown', e => {
     const el = document.createElement('span');
     el.className = 'stamp';
     el.textContent = STAMPS[Math.floor(Math.random() * STAMPS.length)];
-    el.style.left = (e.clientX - r.left) + 'px';
-    el.style.top = (e.clientY - r.top) + 'px';
+    el.style.left = e.clientX + 'px';
+    el.style.top = e.clientY + 'px';
     el.style.setProperty('--r', (Math.random() * 36 - 18).toFixed(1) + 'deg');
-    art.appendChild(el);
-    const all = art.querySelectorAll('.stamp');
+    $('poster').appendChild(el);
+    const all = $('poster').querySelectorAll('.stamp');
     if (all.length > 70) all[0].remove();
     thump();
     buzz(15);
-    countUp();
-  });
-
-  const PHRASE = 'shut the fuck up ';
-  $('replyText').addEventListener('input', e => {
-    const n = e.target.value.length;
-    let v = '';
-    while (v.length < n) v += PHRASE;
-    e.target.value = v.slice(0, n);
-  });
-  $('reply').addEventListener('submit', e => {
-    e.preventDefault();
-    $('replyText').value = '';
-    retrigger($('art'), 'shake');
-    hit(0, true);
-    buzz([60, 30, 140]);
-    say('Shut the fuck up.');
-    countUp();
-  });
-  $('again').addEventListener('click', () => {
-    clearTimers();
-    $('art').querySelectorAll('.stamp').forEach(s => s.remove());
-    setPhase('cut');
-    later(260, slam);
-  });
-  $('mute').addEventListener('click', () => {
-    muted = !muted;
-    if (master) master.gain.value = muted ? 0 : .9;
-    if (muted && window.speechSynthesis) speechSynthesis.cancel();
-    $('mute').textContent = muted ? 'Unmute' : 'Mute';
-    $('mute').setAttribute('aria-pressed', muted);
   });
   document.addEventListener('visibilitychange', () => {
     if (body.dataset.phase !== 'poster') return;
     document.title = document.hidden ? 'Still talking?' : 'Y’all shut the fuck up';
   });
 
-  $('open').addEventListener('click', open);
+  $('open').addEventListener('click', begin);
   if (new URLSearchParams(location.search).has('skip')) fontReady.then(poster);
 })();
 </script>
