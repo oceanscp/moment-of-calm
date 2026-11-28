@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A moment of calm</title>
+<meta name="description" content="One minute of guided breathing. Someone in your group thought you could use it.">
+<meta name="theme-color" content="#B9C8B0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A moment of calm">
+<meta property="og:title" content="A moment of calm">
+<meta property="og:description" content="One minute of guided breathing. Someone in your group thought you could use it.">
+<meta property="og:image" content="https://oceanscp.github.io/moment-of-calm/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23B9C8B0'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23F3F5EF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mist:#E9EDE4; --sage:#B9C8B0; --lilac:#D9CFE8; --moss:#46574A; --ink:#2F3A33;
+  --yellow:#FFE600; --red:#FF2A1F;
+  --loud:Anton, Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --soft:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--mist);overflow:hidden;-webkit-text-size-adjust:100%}
+.layer{position:fixed;inset:0;height:100dvh}
+[hidden]{display:none !important}
+
+/* ───────── the calm part ───────── */
+.calm{
+  display:grid;place-items:center;text-align:center;color:var(--ink);font-family:var(--soft);
+  background:linear-gradient(160deg,#E2EADB,#ECE7F1);overflow:hidden;
+}
+.calm::before,.calm::after{
+  content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;
+  animation:drift 38s ease-in-out infinite alternate;
+}
+.calm::before{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:#F5F1E6}
+.calm::after{width:60vmax;height:60vmax;right:-22vmax;bottom:-28vmax;background:var(--lilac);animation-duration:46s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(9vmax,7vmax)}}
+
+.sit{position:relative;z-index:1;display:grid;justify-items:center;gap:clamp(28px,6vh,56px);padding:24px;width:100%}
+.orb{--s:.86;--d:1.2s;--size:clamp(150px,32vmin,270px);position:relative;width:var(--size);aspect-ratio:1;margin:calc(var(--size)*.3) 0 calc(var(--size)*.22)}
+.orb i{position:absolute;inset:0;border-radius:50%;transform:scale(var(--s));transition:transform var(--d) cubic-bezier(.45,0,.55,1)}
+.orb i:nth-child(1){background:radial-gradient(circle at 42% 38%,#fff 0%,#F1F4EC 34%,var(--sage) 78%,#A9BBA1 100%);box-shadow:0 30px 80px -20px rgba(70,87,74,.45)}
+.orb i:nth-child(2){inset:-16%;border:1px solid rgba(70,87,74,.28);transition-duration:calc(var(--d)*1.12)}
+.orb i:nth-child(3){inset:-34%;border:1px solid rgba(70,87,74,.13);transition-duration:calc(var(--d)*1.25)}
+body[data-phase="intro"] .orb{animation:idle 7s ease-in-out infinite}
+@keyframes idle{50%{transform:scale(1.04)}}
+
+.below{display:grid;justify-items:center;width:100%}
+.below > *{grid-area:1/1;transition:opacity .7s ease}
+.welcome h1{font-weight:300;font-size:clamp(2.6rem,7.5vw,4.6rem);line-height:1.05;margin:0 0 .35em;letter-spacing:-.01em}
+.welcome p{font-size:clamp(1.15rem,2.4vw,1.4rem);line-height:1.5;margin:0 auto;max-width:30ch;color:#4c5a51}
+.begin{
+  margin-top:clamp(22px,4vh,36px);font:400 1.35rem/1 var(--soft);letter-spacing:.02em;
+  background:var(--moss);color:#F3F5EF;border:0;border-radius:999px;padding:.85em 2.6em;cursor:pointer;
+  transition:background .25s ease, transform .25s ease;
+}
+.begin:hover{background:#384739}
+.begin:active{transform:scale(.97)}
+.begin:focus-visible{outline:2px solid var(--moss);outline-offset:5px}
+.welcome small{display:block;margin-top:1.1em;font-size:1.05rem;font-style:italic;color:#6b7a70}
+.prompt{font-style:italic;font-weight:300;font-size:clamp(1.9rem,5.4vw,3.2rem);line-height:1.2;margin:0;max-width:18ch;opacity:0;align-self:start;padding-top:.4em}
+body[data-phase="breathing"] .welcome{opacity:0;pointer-events:none}
+.prompt.on{opacity:1}
+
+.session{
+  position:absolute;z-index:1;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  display:flex;align-items:center;gap:14px;width:min(340px,76vw);
+  font:400 1.05rem/1 var(--soft);font-variant-numeric:tabular-nums;color:#6b7a70;opacity:0;transition:opacity 1s ease;
+}
+body[data-phase="breathing"] .session{opacity:1}
+.track{flex:1;height:1px;background:rgba(70,87,74,.25);position:relative}
+.track i{position:absolute;inset:-1px 0;background:var(--moss);transform-origin:left;transform:scaleX(0)}
+@media (max-height:560px){
+  .sit{gap:12px}
+  .orb{--size:84px}
+  .welcome h1{font-size:2.2rem}
+  .welcome p{font-size:1.05rem;max-width:44ch}
+  .begin{margin-top:14px}
+  .prompt{font-size:1.9rem;max-width:30ch}
+}
+
+/* ───────── the other part ───────── */
+.slam{display:grid;padding:6vmin;background:var(--yellow);color:#000}
+.slam svg,.art svg{width:100%;height:100%;display:block;overflow:visible}
+.w{font-family:var(--loud);fill:currentColor}
+.slam svg.hit{animation:hit .12s cubic-bezier(.2,.9,.3,1)}
+@keyframes hit{from{transform:scale(1.4)}}
+.shake{animation:shake .32s linear}
+@keyframes shake{
+  15%{transform:translate(-16px,10px) rotate(-.7deg)}
+  30%{transform:translate(13px,-11px) rotate(.6deg)}
+  45%{transform:translate(-10px,-6px)}
+  60%{transform:translate(8px,7px) rotate(-.3deg)}
+  80%{transform:translate(-4px,3px)}
+}
+
+.poster{display:flex;flex-direction:column;background:var(--yellow);color:#000}
+.art{position:relative;flex:1;min-height:0;padding:clamp(14px,3.2vmin,44px);cursor:crosshair;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.art svg.land{animation:land .16s cubic-bezier(.2,.9,.3,1)}
+@keyframes land{from{transform:scale(1.5);opacity:.4}}
+.stamp{
+  position:absolute;pointer-events:none;font:400 clamp(22px,4.4vmin,46px)/1 var(--loud);letter-spacing:.03em;
+  color:var(--red);border:.11em solid var(--red);border-radius:.16em;padding:.12em .4em .16em;white-space:nowrap;
+  mix-blend-mode:multiply;transform:translate(-50%,-50%) rotate(var(--r));animation:stamp .13s cubic-bezier(.2,.9,.3,1);
+}
+@keyframes stamp{from{transform:translate(-50%,-50%) rotate(var(--r)) scale(2.2);opacity:0}}
+
+.bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:#000;color:var(--yellow);
+  padding:12px clamp(12px,3vw,28px) calc(12px + env(safe-area-inset-bottom));
+  font:400 18px/1.1 var(--loud);letter-spacing:.035em;
+}
+.reply{display:flex;flex:1 1 300px;min-width:0}
+.reply input{
+  flex:1;min-width:0;background:#000;color:var(--yellow);border:2px solid var(--yellow);border-right:0;border-radius:0;
+  padding:10px 14px;font:inherit;letter-spacing:inherit;
+}
+.reply input::placeholder{color:rgba(255,230,0,.5)}
+.btn{background:var(--yellow);color:#000;border:2px solid var(--yellow);border-radius:0;padding:10px 18px;font:inherit;letter-spacing:inherit;cursor:pointer}
+.btn:hover{background:#fff;border-color:#fff}
+.btn:active{transform:translateY(2px)}
+.btn.line{background:transparent;color:var(--yellow)}
+.btn.line:hover{background:var(--yellow);border-color:var(--yellow);color:#000}
+.bar :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.count{margin-left:auto;white-space:nowrap}
+
+@media (prefers-reduced-motion:reduce){
+  .calm::before,.calm::after,.orb,.shake,.slam svg.hit,.art svg.land,.stamp{animation:none !important}
+}
+</style>
+</head>
+<body data-phase="intro">
+
+<main class="layer calm" id="calm">
+  <div class="sit">
+    <div class="orb" id="orb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="below">
+      <div class="welcome">
+        <h1>A moment of calm</h1>
+        <p>One minute of guided breathing. Someone in your group thought you could use it.</p>
+        <button class="begin" id="begin" type="button">Begin</button>
+        <small>Sound on, if you can.</small>
+      </div>
+      <p class="prompt" id="prompt" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="session" aria-hidden="true"><span id="clock">0:00</span><div class="track"><i id="bar"></i></div><span>1:00</span></div>
+</main>
+
+<div class="layer slam" id="slam" hidden aria-hidden="true"><svg id="slamWord" preserveAspectRatio="xMidYMid meet"></svg></div>
+
+<section class="layer poster" id="poster" hidden>
+  <div class="art" id="art">
+    <svg id="posterWords" role="img" aria-label="Shut the fuck up" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <div class="bar">
+    <form class="reply" id="reply" autocomplete="off">
+      <input id="replyText" type="text" placeholder="Say something back" aria-label="Say something back" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send">
+      <button class="btn" type="submit">Send</button>
+    </form>
+    <button class="btn line" id="again" type="button">Again</button>
+    <button class="btn line" id="copy" type="button">Copy link</button>
+    <button class="btn line" id="mute" type="button" aria-pressed="false">Mute</button>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+</section>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;margin:0;background:#FFE600;font:900 12vw Impact,sans-serif">SHUT THE FUCK UP</p></noscript>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const body = document.body;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const WORDS = [
+    { t: 'SHUT', bg: '#FFE600', fg: '#000000' },
+    { t: 'THE',  bg: '#000000', fg: '#FFE600' },
+    { t: 'FUCK', bg: '#FF2A1F', fg: '#FFFFFF' },
+    { t: 'UP',   bg: '#FFFFFF', fg: '#000000' },
+  ];
+  const BEAT = 440;
+  const LOUD = 'Anton, Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif';
+
+  /* ── timers ── */
+  let timers = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+  function setPhase(p) {
+    body.dataset.phase = p;
+    $('calm').hidden = !(p === 'intro' || p === 'breathing');
+    $('slam').hidden = p !== 'slam';
+    $('poster').hidden = p !== 'poster';
+    if (p === 'cut') body.style.background = '#000';
+  }
+  function retrigger(el, cls) {
+    el.classList.remove(cls);
+    el.getBoundingClientRect();
+    el.classList.add(cls);
+  }
+
+  /* ── type that fills the screen: measure the ink, set each line to full width ── */
+  const pen = document.createElement('canvas').getContext('2d');
+  function setWords(svg, lines) {
+    pen.font = '200px ' + LOUD;
+    const cap = (pen.measureText('H').actualBoundingBoxAscent || 146) / 200;
+    const gap = 34;
+    let y = 0, out = '';
+    for (const t of lines) {
+      const m = pen.measureText(t);
+      const left = m.actualBoundingBoxLeft || 0;
+      const ink = left + (m.actualBoundingBoxRight || m.width);
+      const fs = 200 * 1000 / ink;
+      y += fs * cap;
+      out += `<text class="w" x="${(left * fs / 200).toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs.toFixed(1)}">${t}</text>`;
+      y += gap;
+    }
+    svg.setAttribute('viewBox', `0 0 1000 ${(y - gap).toFixed(1)}`);
+    svg.innerHTML = out;
+  }
+  function drawPoster() {
+    const wide = innerWidth / innerHeight > 1.15;
+    setWords($('posterWords'), wide ? ['SHUT THE', 'FUCK UP'] : ['SHUT', 'THE', 'FUCK', 'UP']);
+  }
+  const fontReady = (document.fonts && document.fonts.load)
+    ? Promise.race([document.fonts.load('200px Anton'), new Promise(r => setTimeout(r, 3000))]).catch(() => {})
+    : Promise.resolve();
+  fontReady.then(() => { if (body.dataset.phase === 'poster') drawPoster(); });
+  let rz;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (body.dataset.phase === 'poster') drawPoster(); }, 80); });
+
+  /* ── sound, all synthesised ── */
+  let ac = null, master = null, pad = null, noise = null, curve = null, muted = false;
+  function audioInit() {
+    if (ac) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ac = new AC();
+    master = ac.createGain();
+    master.gain.value = 0.9;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.ratio.value = 6;
+    master.connect(comp); comp.connect(ac.destination);
+    noise = ac.createBuffer(1, ac.sampleRate * 1.5, ac.sampleRate);
+    const d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    curve = new Float32Array(1024);
+    for (let i = 0; i < 1024; i++) { const x = i / 512 - 1; curve[i] = Math.tanh(x * 5); }
+  }
+  function bell() {
+    if (!ac) return;
+    const t = ac.currentTime;
+    [[880, .16], [1318.5, .07], [1760, .04]].forEach(([f, v]) => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = f;
+      g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + 3.2);
+      o.connect(g); g.connect(master); o.start(t); o.stop(t + 3.3);
+    });
+  }
+  function startPad() {
+    if (!ac) return;
+    const t = ac.currentTime, out = ac.createGain(), lp = ac.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 1100;
+    out.gain.setValueAtTime(0, t);
+    out.gain.linearRampToValueAtTime(.17, t + 3.6);
+    out.gain.linearRampToValueAtTime(.09, t + 8);
+    out.gain.linearRampToValueAtTime(.21, t + 11.2);
+    lp.connect(out); out.connect(master);
+    const oscs = [];
+    [146.83, 220, 277.18, 329.63, 440].forEach((f, i) => [-4, 5].forEach(det => {
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = i < 2 ? 'triangle' : 'sine';
+      o.frequency.value = f; o.detune.value = det;
+      g.gain.value = i < 2 ? .5 : .3;
+      o.connect(g); g.connect(lp); o.start(t); oscs.push(o);
+    }));
+    pad = { out, oscs };
+  }
+  function tapeStop() {
+    if (!ac || !pad) return;
+    const t = ac.currentTime;
+    pad.oscs.forEach(o => { o.detune.setValueAtTime(o.detune.value, t); o.detune.linearRampToValueAtTime(-2600, t + .28); o.stop(t + .32); });
+    const g = pad.out.gain;
+    if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else { g.cancelScheduledValues(t); g.setValueAtTime(.2, t); }
+    g.linearRampToValueAtTime(0, t + .3);
+    pad = null;
+  }
+  function hit(i, big) {
+    if (!ac) return;
+    const t = ac.currentTime;
+    const k = ac.createOscillator(), kg = ac.createGain();
+    k.frequency.setValueAtTime(big ? 190 : 170, t);
+    k.frequency.exponentialRampToValueAtTime(big ? 30 : 42, t + (big ? .5 : .14));
+    kg.gain.setValueAtTime(1, t); kg.gain.exponentialRampToValueAtTime(.001, t + (big ? 1.1 : .36));
+    k.connect(kg); kg.connect(master); k.start(t); k.stop(t + (big ? 1.2 : .4));
+
+    const sh = ac.createWaveShaper(), lp = ac.createBiquadFilter(), sg = ac.createGain();
+    sh.curve = curve; lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(big ? 4200 : 2600, t);
+    lp.frequency.exponentialRampToValueAtTime(300, t + (big ? 1.3 : .28));
+    sg.gain.setValueAtTime(big ? .42 : .36, t); sg.gain.exponentialRampToValueAtTime(.001, t + (big ? 1.5 : .3));
+    (big ? [55, 110, 164.81, 220.6] : [[73.42, 73.42, 87.31, 98][i]]).forEach(f => {
+      const s = ac.createOscillator(), pre = ac.createGain();
+      s.type = 'sawtooth'; s.frequency.value = f; pre.gain.value = big ? .45 : .9;
+      s.connect(pre); pre.connect(sh); s.start(t); s.stop(t + (big ? 1.6 : .32));
+    });
+    sh.connect(lp); lp.connect(sg); sg.connect(master);
+
+    const n = ac.createBufferSource(), hp = ac.createBiquadFilter(), ng = ac.createGain();
+    n.buffer = noise; hp.type = 'highpass'; hp.frequency.value = big ? 1800 : 3500;
+    ng.gain.setValueAtTime(big ? .45 : .28, t); ng.gain.exponentialRampToValueAtTime(.001, t + (big ? 1.3 : .09));
+    n.connect(hp); hp.connect(ng); ng.connect(master); n.start(t); n.stop(t + (big ? 1.4 : .12));
+  }
+  function thump() {
+    if (!ac) return;
+    const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(48, t + .1);
+    g.gain.setValueAtTime(.7, t); g.gain.exponentialRampToValueAtTime(.001, t + .2);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + .22);
+  }
+  function say(silent) {
+    try {
+      const s = window.speechSynthesis;
+      if (!s || (muted && !silent)) return;
+      s.cancel();
+      const u = new SpeechSynthesisUtterance(silent ? ' ' : 'Shut the fuck up.');
+      u.lang = 'en-US'; u.rate = .82; u.pitch = .45; u.volume = silent ? 0 : 1;
+      s.speak(u);
+    } catch (e) {}
+  }
+
+  /* ── the calm session ── */
+  let clockTimer = null;
+  function startClock() {
+    const t0 = performance.now();
+    clockTimer = setInterval(() => {
+      const s = (performance.now() - t0) / 1000;
+      $('clock').textContent = '0:' + String(Math.floor(s)).padStart(2, '0');
+      $('bar').style.transform = `scaleX(${Math.min(s / 60, 1)})`;
+    }, 200);
+  }
+  function breathe(text, scale, ms) {
+    const p = $('prompt'), orb = $('orb');
+    orb.style.setProperty('--d', ms + 'ms');
+    orb.style.setProperty('--s', scale);
+    p.classList.remove('on');
+    later(p.textContent ? 450 : 0, () => { p.textContent = text; p.classList.add('on'); });
+  }
+  function begin() {
+    if (body.dataset.phase !== 'intro') return;
+    audioInit();
+    if (ac && ac.state === 'suspended') ac.resume();
+    say(true);
+    setPhase('breathing');
+    bell(); startPad(); startClock();
+    breathe('Breathe in', 1.18, 4000);
+    later(4000, () => breathe('And slowly out', .72, 4000));
+    later(8000, () => breathe('Now, with all the peace in your heart', 1.1, 3200));
+    later(11200, tapeStop);
+    later(11480, () => { clearInterval(clockTimer); setPhase('cut'); });
+    later(11950, slam);
+  }
+
+  /* ── the message ── */
+  let told = 0;
+  function countUp() {
+    told++;
+    $('count').textContent = `Told ${told} ${told === 1 ? 'time' : 'times'}`;
+  }
+  function showWord(i) {
+    const w = WORDS[i], layer = $('slam'), svg = $('slamWord');
+    layer.style.background = body.style.background = w.bg;
+    layer.style.color = w.fg;
+    setWords(svg, [w.t]);
+    retrigger(svg, 'hit');
+    retrigger(layer, 'shake');
+    hit(i, false);
+  }
+  function slam() {
+    if (reduced) { poster(); return; }
+    setPhase('slam');
+    WORDS.forEach((w, i) => later(i * BEAT, () => showWord(i)));
+    later(WORDS.length * BEAT + 80, poster);
+  }
+  function poster() {
+    setPhase('poster');
+    body.style.background = '#FFE600';
+    document.title = 'Shut the fuck up';
+    drawPoster();
+    retrigger($('posterWords'), 'land');
+    retrigger($('art'), 'shake');
+    hit(0, true);
+    say();
+    countUp();
+  }
+
+  const STAMPS = ['shut up', 'stfu', 'shhh', 'zip it', 'quiet', 'hush', 'enough', 'silence'];
+  $('art').addEventListener('pointerdown', e => {
+    const art = $('art'), r = art.getBoundingClientRect();
+    const el = document.createElement('span');
+    el.className = 'stamp';
+    el.textContent = STAMPS[Math.floor(Math.random() * STAMPS.length)];
+    el.style.left = (e.clientX - r.left) + 'px';
+    el.style.top = (e.clientY - r.top) + 'px';
+    el.style.setProperty('--r', (Math.random() * 36 - 18).toFixed(1) + 'deg');
+    art.appendChild(el);
+    const all = art.querySelectorAll('.stamp');
+    if (all.length > 70) all[0].remove();
+    thump();
+    countUp();
+  });
+
+  const PHRASE = 'shut the fuck up ';
+  $('replyText').addEventListener('input', e => {
+    const n = e.target.value.length;
+    let v = '';
+    while (v.length < n) v += PHRASE;
+    e.target.value = v.slice(0, n);
+  });
+  $('reply').addEventListener('submit', e => {
+    e.preventDefault();
+    $('replyText').value = '';
+    retrigger($('art'), 'shake');
+    hit(0, true);
+    say();
+    countUp();
+  });
+  $('again').addEventListener('click', () => {
+    clearTimers();
+    $('art').querySelectorAll('.stamp').forEach(s => s.remove());
+    setPhase('cut');
+    later(380, slam);
+  });
+  $('copy').addEventListener('click', async () => {
+    const url = location.origin + location.pathname, b = $('copy');
+    try { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; }
+    catch (e) { prompt('Copy the link', url); }
+    setTimeout(() => { b.textContent = 'Copy link'; }, 2000);
+  });
+  $('mute').addEventListener('click', () => {
+    muted = !muted;
+    if (master) master.gain.value = muted ? 0 : .9;
+    if (muted && window.speechSynthesis) speechSynthesis.cancel();
+    $('mute').textContent = muted ? 'Unmute' : 'Mute';
+    $('mute').setAttribute('aria-pressed', muted);
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (body.dataset.phase !== 'poster') return;
+    document.title = document.hidden ? 'Still talking?' : 'Shut the fuck up';
+  });
+
+  $('begin').addEventListener('click', begin);
+  if (new URLSearchParams(location.search).has('skip')) fontReady.then(poster);
+})();
+</script>
+</body>
+</html>
